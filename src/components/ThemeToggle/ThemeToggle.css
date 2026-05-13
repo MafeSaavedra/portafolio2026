@@ -1,0 +1,37 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: clamp(0.28rem, 1vw, 0.45rem);
+  min-width: clamp(2.05rem, 8.5vw, 2.55rem);
+  min-height: clamp(2.05rem, 8.5vw, 2.55rem);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.theme-toggle:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.theme-toggle__icon {
+  width: clamp(1rem, 2.8vmin + 0.35vw, 1.3rem);
+  height: clamp(1rem, 2.8vmin + 0.35vw, 1.3rem);
+  object-fit: contain;
+  display: block;
+  opacity: 0.88;
+}
+
+.theme-toggle:hover .theme-toggle__icon {
+  opacity: 1;
+}

@@ -1,0 +1,7 @@
+/**
+ * Tokens de ProjectCard — mantener sync con projectCardLayout.js (heightRem)
+ */
+:root {
+  --project-card-height: 29.5rem;
+  --project-card-media-min-height: 11.25rem;
+}

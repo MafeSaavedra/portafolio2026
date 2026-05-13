@@ -1,0 +1,66 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.2rem;
+  border-radius: 0.8rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  line-height: 1.25;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+[data-theme='dark'] .btn-outline {
+  background: transparent;
+}
+
+/* —— Ancho uniforme (reutilizable en todo el sitio) —— */
+.btn--uniform {
+  box-sizing: border-box;
+  justify-content: center;
+  width: min(100%, var(--btn-uniform-max));
+  max-width: 100%;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(0.5rem, 1.8vw, 0.75rem);
+}
+
+/* Varios botones: mismo ancho entre hermanos hasta el máximo */
+.btn-group .btn--uniform {
+  flex: 1 1 var(--btn-uniform-flex-basis);
+  min-width: 0;
+  max-width: min(100%, var(--btn-uniform-max));
+  width: auto;
+}
+
+.btn-group:has(> :only-child) .btn--uniform {
+  flex: 0 0 auto;
+  width: min(100%, var(--btn-uniform-max));
+}

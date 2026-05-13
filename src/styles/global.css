@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  line-height: 1.55;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-main);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: clamp(0.75rem, 2.5vw, 1.6rem);
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.app-frame {
+  width: min(100%, 1200px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.layout {
+  width: 100%;
+  display: grid;
+  gap: clamp(0.5rem, 1.1vw, 0.85rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  align-items: start;
+  justify-content: center;
+}
+
+/* Escritorio: la columna del perfil solo ocupa ~22rem, no la mitad del ancho (evita hueco enorme) */
+@media (min-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, min(22rem, 100%)) minmax(0, 1fr);
+    column-gap: clamp(0.45rem, 0.9vw, 0.7rem);
+    row-gap: clamp(0.55rem, 1.2vw, 0.85rem);
+  }
+
+  .sidebar-column {
+    margin-inline: 0;
+    justify-self: start;
+  }
+}
+
+.sidebar-column {
+  min-width: 0;
+  width: 100%;
+  max-width: min(22rem, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: clamp(0.65rem, 2vw, 1.6rem);
+  align-self: start;
+  z-index: 2;
+}
+
+.content-column {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Barra superior del contenido: sin caja tipo “pill”, solo alineación */
+.top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.35rem, 1.5vw, 0.65rem);
+  width: 100%;
+  max-width: 100%;
+  padding-block: clamp(0.25rem, 1.2vw, 0.45rem);
+  margin-bottom: clamp(0.5rem, 1.5vw, 0.85rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  background: transparent;
+}
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.05rem, 3.2vw, 1.45rem);
+  margin-bottom: clamp(0.85rem, 2.2vw, 1.2rem);
+  box-shadow: var(--shadow-soft);
+}
+
+@keyframes section-nav-flash {
+  0%,
+  72% {
+    border-color: var(--nav-focus-blue);
+    box-shadow:
+      0 0 0 3px var(--nav-focus-ring),
+      var(--shadow-soft);
+  }
+
+  100% {
+    border-color: var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+.section-nav-flash {
+  animation: section-nav-flash 4s ease-out forwards;
+}
+
+.footer {
+  padding: clamp(0.85rem, 2vw, 1.1rem) clamp(0.25rem, 1vw, 0.35rem) 0.6rem;
+  color: var(--text-muted);
+}

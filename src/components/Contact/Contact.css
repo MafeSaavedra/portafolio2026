@@ -1,0 +1,20 @@
+.contact-links {
+  margin-top: clamp(0.75rem, 2.5vw, 1rem);
+}
+
+#contacto > p {
+  max-width: none;
+  width: 100%;
+  line-height: 1.42;
+  color: var(--text-muted);
+}
+
+#contacto .contact-lead {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.35rem;
+}
+
+#contacto .contact-sub {
+  margin: 0;
+}

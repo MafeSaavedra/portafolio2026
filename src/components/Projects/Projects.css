@@ -1,0 +1,6 @@
+.projects-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.05rem, 2.8vw, 1.5rem);
+  align-items: stretch;
+}

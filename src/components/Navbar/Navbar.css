@@ -1,0 +1,64 @@
+.navbar {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: clamp(0.12rem, 1.2vw, 0.45rem);
+  align-items: center;
+}
+
+.navbar__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  text-decoration: none;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 0.35rem;
+  padding: clamp(0.2rem, 1vw, 0.45rem);
+  height: clamp(1.85rem, 9vw, 2.55rem);
+  box-sizing: border-box;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.navbar__link:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.navbar__icon {
+  width: clamp(0.72rem, 2.6vmin + 0.45vw, 1.22rem);
+  height: clamp(0.72rem, 2.6vmin + 0.45vw, 1.22rem);
+  object-fit: contain;
+  display: block;
+  opacity: 0.82;
+  filter: saturate(1.05);
+}
+
+.navbar__link:hover .navbar__icon {
+  opacity: 1;
+}
+
+.navbar__link:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 2px;
+}
+
+.navbar__link--active {
+  color: var(--nav-focus-blue);
+  background: color-mix(in srgb, var(--nav-focus-blue) 9%, transparent);
+}
+
+.navbar__link--active:hover {
+  color: var(--nav-focus-blue);
+  background: color-mix(in srgb, var(--nav-focus-blue) 12%, transparent);
+}
+
+.navbar__link--active .navbar__icon {
+  opacity: 1;
+}

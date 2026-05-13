@@ -1,0 +1,38 @@
+:root {
+  --font-main: 'Poppins', 'Segoe UI', sans-serif;
+  --radius-lg: 1.25rem;
+  --shadow-soft: 0 8px 25px rgba(47, 56, 88, 0.08);
+  /* Botones <Button uniformWidth / btn--uniform> en todo el proyecto */
+  --btn-uniform-max: 16rem;
+  --btn-uniform-flex-basis: 10.5rem;
+}
+
+[data-theme='light'] {
+  --bg: #f7f9ff;
+  --surface: #ffffff;
+  --surface-alt: #f2f4ff;
+  --profile-surface: #edf3fb;
+  --text-primary: #232536;
+  --text-muted: #5b5f72;
+  --border: #dbe0f8;
+  --accent: #b280d8;
+  --accent-soft: #6fb7ef;
+  --on-accent: #ffffff;
+  --nav-focus-blue: #2563eb;
+  --nav-focus-ring: rgba(37, 99, 235, 0.28);
+}
+
+[data-theme='dark'] {
+  --bg: #0f1118;
+  --surface: #171b27;
+  --surface-alt: #1f2534;
+  --profile-surface: #171b27;
+  --text-primary: #d8e9ec;
+  --text-muted: #a8bcc4;
+  --border: #2d354a;
+  --accent: #8c7fff;
+  --accent-soft: #79c4f8;
+  --on-accent: #f6f8ff;
+  --nav-focus-blue: #60a5fa;
+  --nav-focus-ring: rgba(96, 165, 250, 0.35);
+}
