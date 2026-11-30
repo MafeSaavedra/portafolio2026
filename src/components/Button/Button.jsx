@@ -8,6 +8,7 @@ import './Button.css'
  * @param {string} [props.target]
  * @param {string} [props.rel]
  * @param {boolean} [props.uniformWidth] — mismo ancho que el resto de CTAs (por defecto true)
+ * @param {(e: object) => void} [props.onClick]
  */
 function Button({
   label,
@@ -16,6 +17,7 @@ function Button({
   target,
   rel,
   uniformWidth = true,
+  onClick,
 }) {
   const safeRel = target === '_blank' ? (rel ?? 'noopener noreferrer') : rel
   const uniformClass = uniformWidth ? ' btn--uniform' : ''
@@ -26,6 +28,7 @@ function Button({
       href={href}
       target={target}
       rel={safeRel}
+      onClick={onClick}
     >
       {label}
     </a>

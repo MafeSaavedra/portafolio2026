@@ -1,12 +1,13 @@
+/* Móvil: altura natural, sin scroll interno; el scroll es de la página. */
 .profile-card {
   position: relative;
   box-sizing: border-box;
   width: min(100%, 22rem);
   max-width: 100%;
   margin-inline: auto;
-  min-height: 90vh;
-  height: 90vh;
-  max-height: 90vh;
+  min-height: 0;
+  height: auto;
+  max-height: none;
   background: var(--profile-surface);
   border: 1px solid var(--border);
   border-radius: clamp(1rem, 2vw, 1.25rem);
@@ -14,12 +15,29 @@
   box-shadow: var(--shadow-soft);
   text-align: center;
   display: grid;
-  align-content: center;
+  align-content: start;
   justify-items: center;
   gap: clamp(0.45rem, 1.2vh, 0.75rem);
   overflow-x: hidden;
-  overflow-y: auto;
+  overflow-y: visible;
   min-width: 0;
+}
+
+@media (max-width: 719px) {
+  .profile-card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 720px) {
+  .profile-card {
+    min-height: 90vh;
+    height: 90vh;
+    max-height: 90vh;
+    align-content: center;
+    overflow-y: auto;
+  }
 }
 
 .profile-name {

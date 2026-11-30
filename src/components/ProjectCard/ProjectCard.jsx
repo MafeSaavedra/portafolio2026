@@ -1,29 +1,57 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Button, { ButtonGroup } from '../Button/Button'
+import { useToast } from '../Toast/useToast'
+import { PROJECT_PRIVATE_CODE_TOAST } from '../../data/projects'
 import './projectCard.tokens.css'
 import './ProjectCard.css'
 
+function getModalPortalRoot() {
+  if (typeof document === 'undefined') return null
+  return document.querySelector('.app-shell') ?? document.body
+}
+
 function ProjectCard({ project }) {
+  const { showToast } = useToast()
   const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [demoVideoOpen, setDemoVideoOpen] = useState(false)
+  const demoVideoRef = useRef(null)
   const alt =
     project.imageAlt ?? `Vista del proyecto ${project.title}`
 
+  const hasDemoVideo = Boolean(project.demoVideo)
+  const demoIsUrl = /^https?:\/\//i.test(project.demo ?? '')
+
   useEffect(() => {
-    if (!lightboxOpen) return
+    if (!lightboxOpen && !demoVideoOpen) return
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (e) => {
-      if (e.key === 'Escape') setLightboxOpen(false)
+      if (e.key === 'Escape') {
+        setLightboxOpen(false)
+        setDemoVideoOpen(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', onKey)
     }
-  }, [lightboxOpen])
+  }, [lightboxOpen, demoVideoOpen])
+
+  useEffect(() => {
+    if (demoVideoOpen) return
+    const el = demoVideoRef.current
+    if (!el) return
+    el.pause()
+    el.currentTime = 0
+  }, [demoVideoOpen])
 
   const closeLightbox = () => setLightboxOpen(false)
+  const closeDemoVideo = () => setDemoVideoOpen(false)
+
+  const codeIsPrivate = project.codePrivate === true
+  const codeIsHttp = /^https?:\/\//i.test(project.code ?? '')
 
   return (
     <article className="project-card">
@@ -74,18 +102,35 @@ function ProjectCard({ project }) {
         </div>
         <ButtonGroup className="project-links">
           <Button
-            label="Demo"
-            href={project.demo}
+            label={project.demoLabel ?? 'Demo'}
+            href={hasDemoVideo ? '#' : project.demo}
             variant="outline"
-            target={
-              /^https?:\/\//i.test(project.demo ?? '') ? '_blank' : undefined
+            target={!hasDemoVideo && demoIsUrl ? '_blank' : undefined}
+            onClick={
+              hasDemoVideo
+                ? (e) => {
+                    e.preventDefault()
+                    setDemoVideoOpen(true)
+                  }
+                : undefined
             }
           />
           <Button
             label="Código"
-            href={project.code}
+            href={codeIsPrivate ? '#' : project.code}
             target={
-              /^https?:\/\//i.test(project.code ?? '') ? '_blank' : undefined
+              !codeIsPrivate && codeIsHttp ? '_blank' : undefined
+            }
+            onClick={
+              codeIsPrivate
+                ? (e) => {
+                    e.preventDefault()
+                    showToast(PROJECT_PRIVATE_CODE_TOAST, {
+                      multiline: true,
+                      durationMs: 7200,
+                    })
+                  }
+                : undefined
             }
           />
         </ButtonGroup>
@@ -118,11 +163,50 @@ function ProjectCard({ project }) {
               <img src={project.image} alt={alt} />
             </div>
           </div>,
-          document.body,
+          getModalPortalRoot() ?? document.body,
+        )}
+      {demoVideoOpen &&
+        project.demoVideo &&
+        createPortal(
+          <div
+            className="project-card-lightbox project-card-lightbox--demo-video"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Vista demo en video: ${project.title}`}
+            onClick={closeDemoVideo}
+          >
+            <button
+              type="button"
+              className="project-card-lightbox__close project-card-lightbox__close--lila"
+              onClick={(e) => {
+                e.stopPropagation()
+                closeDemoVideo()
+              }}
+              aria-label="Cerrar reproducción del demo"
+            >
+              ×
+            </button>
+            <div
+              className="project-card-lightbox__inner project-card-lightbox__inner--video"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <video
+                ref={demoVideoRef}
+                className="project-card-demo-video"
+                src={project.demoVideo}
+                controls
+                playsInline
+                autoPlay
+                preload="metadata"
+              >
+                Tu navegador no admite reproducción de video HTML5.
+              </video>
+            </div>
+          </div>,
+          getModalPortalRoot() ?? document.body,
         )}
     </article>
   )
 }
 
 export default ProjectCard
-export { projectCardLayout, PROJECT_CARD_HEIGHT_REM } from './projectCardLayout.js'

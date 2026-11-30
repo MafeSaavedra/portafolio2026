@@ -1,7 +1,11 @@
 import Button, { ButtonGroup } from '../Button/Button'
 import './Hero.css'
 
-function Hero() {
+/**
+ * @param {object} props
+ * @param {() => void} props.onDownloadCv
+ */
+function Hero({ onDownloadCv }) {
   return (
     <section className="hero-section" id="inicio">
       <p className="kicker">Portafolio personal</p>
@@ -12,7 +16,14 @@ function Hero() {
         experiencia de usuario y optimización de procesos digitales.
       </p>
       <ButtonGroup className="hero-actions" id="cv">
-        <Button label="Descargar CV" href="#" />
+        <Button
+          label="Descargar CV"
+          href="#"
+          onClick={(e) => {
+            e.preventDefault()
+            onDownloadCv()
+          }}
+        />
         <Button label="Ver proyectos" href="#proyectos" variant="secondary" />
       </ButtonGroup>
     </section>

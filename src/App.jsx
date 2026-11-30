@@ -9,6 +9,9 @@ import Experience from './components/Experience/Experience'
 import Contact from './components/Contact/Contact'
 import ThemeToggle from './components/ThemeToggle/ThemeToggle'
 import WhatsAppFloat from './components/WhatsAppFloat/WhatsAppFloat'
+import { ToastProvider } from './components/Toast/ToastProvider'
+import { useToast } from './components/Toast/useToast'
+import { downloadCvFile } from './cvDownload'
 import './styles/variables.css'
 import './styles/global.css'
 
@@ -23,12 +26,18 @@ const NAV_SECTION_FLASH = {
 }
 
 const SECTION_FLASH_MS = 4000
+const CV_TOAST_MESSAGE = 'Hoja de Vida Descargada correctamente'
 
-function App() {
-  const [theme, setTheme] = useState('light')
+function PortfolioContent({ theme, onToggleTheme }) {
   const [activeNavId, setActiveNavId] = useState(null)
   const flashTimeoutRef = useRef(null)
   const flashElRef = useRef(null)
+  const { showToast } = useToast()
+
+  const downloadCvAndNotify = useCallback(() => {
+    downloadCvFile()
+    showToast(CV_TOAST_MESSAGE)
+  }, [showToast])
 
   useEffect(() => {
     return () => {
@@ -39,20 +48,7 @@ function App() {
     }
   }, [])
 
-  const handleNavigate = useCallback((linkId, e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
-    e.preventDefault()
-
-    setActiveNavId(linkId)
-
-    window.history.replaceState(null, '', `#${linkId}`)
-
-    document.getElementById(linkId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    })
-
-    const flashSectionId = NAV_SECTION_FLASH[linkId]
+  const applySectionFlash = useCallback((flashSectionId) => {
     if (!flashSectionId) return
 
     if (flashElRef.current) {
@@ -79,36 +75,73 @@ function App() {
     }, SECTION_FLASH_MS)
   }, [])
 
+  const handleNavigate = useCallback(
+    (linkId, e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      e.preventDefault()
+
+      setActiveNavId(linkId)
+      window.history.replaceState(null, '', `#${linkId}`)
+
+      if (linkId === 'cv') {
+        downloadCvAndNotify()
+        applySectionFlash(NAV_SECTION_FLASH[linkId])
+        return
+      }
+
+      document.getElementById(linkId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+
+      applySectionFlash(NAV_SECTION_FLASH[linkId])
+    },
+    [applySectionFlash, downloadCvAndNotify],
+  )
+
+  return (
+    <>
+      <div className="app-frame app-shell-layout">
+        <header className="shell-nav">
+          <div className="top-row">
+            <Navbar activeNavId={activeNavId} onNavigate={handleNavigate} />
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          </div>
+        </header>
+
+        <aside className="sidebar-column">
+          <SidebarProfile />
+        </aside>
+
+        <main className="main-column">
+          <Hero onDownloadCv={downloadCvAndNotify} />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Contact />
+          <footer className="footer">
+            <p>2026 María Fernanda Saavedra. Hecho con React.</p>
+          </footer>
+        </main>
+      </div>
+      <WhatsAppFloat />
+    </>
+  )
+}
+
+function App() {
+  const [theme, setTheme] = useState('light')
+
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
   }
 
   return (
     <div className="app-shell" data-theme={theme}>
-      <div className="app-frame">
-        <div className="layout">
-          <aside className="sidebar-column">
-            <SidebarProfile />
-          </aside>
-
-          <main className="content-column">
-            <div className="top-row">
-              <Navbar activeNavId={activeNavId} onNavigate={handleNavigate} />
-              <ThemeToggle theme={theme} onToggle={toggleTheme} />
-            </div>
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Experience />
-            <Contact />
-            <footer className="footer">
-              <p>2026 María Fernanda Saavedra. Hecho con React.</p>
-            </footer>
-          </main>
-        </div>
-      </div>
-      <WhatsAppFloat />
+      <ToastProvider>
+        <PortfolioContent theme={theme} onToggleTheme={toggleTheme} />
+      </ToastProvider>
     </div>
   )
 }

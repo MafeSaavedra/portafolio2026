@@ -18,3 +18,17 @@
 #contacto .contact-sub {
   margin: 0;
 }
+
+@media (max-width: 719px) {
+  #contacto .contact-links {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #contacto .contact-links .btn {
+    flex: 0 0 auto;
+    width: min(100%, var(--btn-uniform-max));
+    max-width: 100%;
+  }
+}

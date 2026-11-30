@@ -2,6 +2,12 @@ import aplicacionClinica from '../assets/AplicacionClinica.jpeg'
 import bloomora from '../assets/bloomora.png'
 import wakeupSeguimiento from '../assets/Seguimientoswakeup.png'
 import serverlessEtl from '../assets/Serverless.png'
+import demoMmbVideo from '../assets/DemoMMBcentral.mp4'
+import demoWakeupVideo from '../assets/DemoWakeupSeguimiento.mp4'
+
+/** Mensaje del toast al pulsar «Código» en proyectos con código privado. */
+export const PROJECT_PRIVATE_CODE_TOAST =
+  'Este proyecto forma parte de una aplicación empresarial privada, por lo que el código fuente no puede ser compartido públicamente debido a acuerdos de confidencialidad'
 
 const projects = [
   {
@@ -19,7 +25,9 @@ const projects = [
     image: aplicacionClinica,
     imageAlt: 'Captura del panel de la plataforma clínica MMB',
     demo: '#',
+    demoVideo: demoMmbVideo,
     code: '#',
+    codePrivate: true,
   },
   {
     id: 2,
@@ -36,6 +44,7 @@ const projects = [
     image: bloomora,
     imageAlt: 'Capturas de la app Bloomora en dispositivos móviles',
     demo: 'https://bloomora-m.netlify.app/',
+    demoLabel: 'Sitio Web',
     code: '#',
   },
   {
@@ -69,7 +78,7 @@ const projects = [
   },
   {
     id: 4,
-    title: 'Wakeup Seguimiento',
+    title: 'Wakeup Seguimiento clínico',
     description:
       'Plataforma web para gestión y análisis de encuestas clínicas con estadísticas y seguimiento en tiempo real.',
     descriptionBullets: [
@@ -83,9 +92,11 @@ const projects = [
     stack: ['React', 'Vite', 'JavaScript', 'Supabase', 'Node.js'],
     image: wakeupSeguimiento,
     imageAlt:
-      'Capturas del sistema Wakeup Seguimiento: dashboard y seguimiento de encuestas',
+      'Capturas del sistema Wakeup Seguimiento clínico: dashboard y seguimiento de encuestas',
     demo: '#',
+    demoVideo: demoWakeupVideo,
     code: '#',
+    codePrivate: true,
   },
 ]
 

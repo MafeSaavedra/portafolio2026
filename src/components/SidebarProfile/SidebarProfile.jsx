@@ -1,5 +1,5 @@
 import Button, { ButtonGroup } from '../Button/Button'
-import fotoPresentacion from '../../assets/FotoPresentacion.png'
+import fotoPresentacion from '../../assets/FotoPerfil.webp'
 import { WHATSAPP_CONTACT_HREF } from '../../config/whatsapp'
 import './SidebarProfile.css'
 
