@@ -2,8 +2,6 @@ import aplicacionClinica from '../assets/AplicacionClinica.jpeg'
 import bloomora from '../assets/bloomora.png'
 import wakeupSeguimiento from '../assets/Seguimientoswakeup.png'
 import serverlessEtl from '../assets/Serverless.png'
-import demoMmbVideo from '../assets/DemoMMBcentral.mp4'
-import demoWakeupVideo from '../assets/DemoWakeupSeguimiento.mp4'
 
 /** Mensaje del toast al pulsar «Código» en proyectos con código privado. */
 export const PROJECT_PRIVATE_CODE_TOAST =
@@ -25,7 +23,7 @@ const projects = [
     image: aplicacionClinica,
     imageAlt: 'Captura del panel de la plataforma clínica MMB',
     demo: '#',
-    demoVideo: demoMmbVideo,
+    demoVideo: null,
     code: '#',
     codePrivate: true,
   },
@@ -94,7 +92,7 @@ const projects = [
     imageAlt:
       'Capturas del sistema Wakeup Seguimiento clínico: dashboard y seguimiento de encuestas',
     demo: '#',
-    demoVideo: demoWakeupVideo,
+    demoVideo: null,
     code: '#',
     codePrivate: true,
   },
