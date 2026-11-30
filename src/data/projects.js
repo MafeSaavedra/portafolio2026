@@ -1,7 +1,7 @@
 import aplicacionClinica from '../assets/AplicacionClinica.jpeg'
-import bloomora from '../assets/bloomora.png'
-import wakeupSeguimiento from '../assets/Seguimientoswakeup.png'
-import serverlessEtl from '../assets/Serverless.png'
+import bloomora from '../assets/bloomora.webp'
+import wakeupSeguimiento from '../assets/Seguimientoswakeup.webp'
+import serverlessEtl from '../assets/Serverless.webp'
 
 /** Mensaje del toast al pulsar «Código» en proyectos con código privado. */
 export const PROJECT_PRIVATE_CODE_TOAST =

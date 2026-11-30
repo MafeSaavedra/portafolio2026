@@ -65,7 +65,12 @@ function ProjectCard({ project }) {
             aria-expanded={lightboxOpen}
             aria-label={`Ver imagen completa: ${project.title}`}
           >
-            <img src={project.image} alt={alt} loading="lazy" />
+            <img
+              src={project.image}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+            />
           </button>
         ) : (
           <div className="project-card__media-frame">
@@ -160,7 +165,12 @@ function ProjectCard({ project }) {
               className="project-card-lightbox__inner"
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={project.image} alt={alt} />
+              <img
+                src={project.image}
+                alt={alt}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>,
           getModalPortalRoot() ?? document.body,
