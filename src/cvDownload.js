@@ -1,6 +1,6 @@
-import cvPdfUrl from './assets/MARIA_FERNANDA_SAAVEDRA_FULLSTACK-2026.pdf'
+import cvPdfUrl from './assets/CV_Mafe_Saavedra_FullStack_2027.pdf'
 
-export const CV_FILENAME = 'MARIA_FERNANDA_SAAVEDRA_FULLSTACK-2026.pdf'
+export const CV_FILENAME = 'CV_Mafe_Saavedra_FullStack_2027.pdf'
 export const CV_PDF_URL = cvPdfUrl
 
 export function downloadPdf(url, filename) {
